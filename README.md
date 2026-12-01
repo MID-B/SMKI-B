@@ -23,7 +23,7 @@ Jangan commit `.env.local`.
 
 ## Akses
 
-- Login hanya untuk profil aktif di `b2_register` dengan departemen Information Technology.
+- Login hanya untuk profil aktif di `b2_register` dengan departemen dan posisi Information Technology. Akun direktur atau posisi lain tetap ditolak meskipun departemennya IT.
 - Pemeriksaan menggunakan profil database setelah autentikasi, bukan nama/email atau metadata pengguna.
 - Halaman SMKI/Profile dan API pendukung juga memeriksa akses di server.
 - Akun non-IT ditolak dengan pesan yang jelas. Hak kelola akun tetap mengikuti RLS Supabase yang sudah ada.

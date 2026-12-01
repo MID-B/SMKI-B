@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { IT_DEPARTMENT_ID } from './activity';
 
 export const IT_ONLY_MESSAGE = 'Akses SMKI hanya untuk Tim IT. Silakan gunakan akun Tim IT yang aktif.';
+export const IT_POSITION_ID = '265c9357-105c-437c-a244-6897122f17c1';
 
 export type SmkiProfile = {
   id: string;
@@ -13,7 +14,9 @@ export type SmkiProfile = {
 };
 
 export function isITProfile(profile: SmkiProfile | null): boolean {
-  return profile?.is_active === true && profile.departement_id === IT_DEPARTMENT_ID;
+  return profile?.is_active === true
+    && profile.departement_id === IT_DEPARTMENT_ID
+    && profile.position_id === IT_POSITION_ID;
 }
 
 // Use stored profile permissions, never user_metadata or an email suffix.
