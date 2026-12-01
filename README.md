@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Andima SMKI
 
-## Getting Started
+Login, Register, Profile, Dashboard SMKI, Account Maintains, dan Log Activity dengan Login History.
+Halaman MID dan landing page tidak disertakan.
 
-First, run the development server:
+## Menjalankan
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. Jalankan `npm ci`.
+2. Buat `.env.local` dengan konfigurasi project Supabase yang sama:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Untuk terjemahan otomatis, tambahkan `AZURE_TRANSLATOR_KEY` dan `AZURE_TRANSLATOR_REGION` yang sudah digunakan aplikasi asal.
+Key server jangan memakai awalan `NEXT_PUBLIC_`.
+Jangan commit `.env.local`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Jalankan `npm run dev`, lalu buka `http://localhost:3000/login`.
+4. Untuk cek sebelum deploy: `npm run test:access` dan `npm run build`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Akses
 
-## Learn More
+- Login hanya untuk profil aktif di `b2_register` dengan departemen Information Technology.
+- Pemeriksaan menggunakan profil database setelah autentikasi, bukan nama/email atau metadata pengguna.
+- Halaman SMKI/Profile dan API pendukung juga memeriksa akses di server.
+- Akun non-IT ditolak dengan pesan yang jelas. Hak kelola akun tetap mengikuti RLS Supabase yang sudah ada.
+- Register tetap menggunakan alur pembuatan akun yang ada. Setelah selesai, pengguna kembali ke Login dan tetap harus lolos pemeriksaan Tim IT.
+- Logout mengakhiri sesi dan kembali ke Login.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy terpisah
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Hubungkan Vercel ke repo `MID-B/SMKI-B`, branch `main`, lalu isi environment yang diperlukan di Vercel dan deploy.
+Untuk alur email yang memakai callback/redirect, daftarkan URL deployment SMKI di konfigurasi Auth Supabase sesuai alur yang digunakan.
+Repo ini masih memakai Supabase; tidak menjalankan migrasi, mengubah tabel, trigger, atau aturan database.
